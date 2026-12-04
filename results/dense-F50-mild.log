@@ -1,0 +1,96 @@
+[world] 200 skills, 3460 PREREQ edges, mean out-degree 17.30
+[world] 200 skills, 3460 PREREQ edges, mean out-degree 17.30
+[seed 3 degrade] flat_greedy: 0.6s
+[seed 1 degrade] flat_greedy: 0.6s
+[seed 2 degrade] flat_greedy: 0.7s
+[seed 0 invalidate] flat_greedy: 0.6s
+[seed 0 degrade] flat_greedy: 0.7s
+[seed 4 degrade] flat_greedy: 0.7s
+[seed 1 invalidate] flat_greedy: 0.7s
+[seed 2 degrade] flat_ucs: 169.0s
+[seed 4 degrade] flat_ucs: 173.4s
+[seed 0 degrade] flat_ucs: 176.1s
+[seed 1 degrade] flat_ucs: 181.0s
+[seed 3 degrade] flat_ucs: 199.9s
+[seed 1 invalidate] flat_ucs: 201.9s
+[seed 0 invalidate] flat_ucs: 202.9s
+[seed 2 degrade] graph_static: 144.7s
+[seed 4 degrade] graph_static: 149.0s
+[seed 0 degrade] graph_static: 150.5s
+[seed 1 degrade] graph_static: 156.8s
+[seed 3 degrade] graph_static: 173.2s
+[seed 1 invalidate] graph_static: 176.2s
+[seed 0 invalidate] graph_static: 176.3s
+[seed 2 degrade] dcsg_lite: 161.5s
+[seed 2 invalidate] flat_greedy: 0.7s
+[seed 0 degrade] dcsg_lite: 162.9s
+[seed 3 invalidate] flat_greedy: 0.8s
+[seed 3 degrade] dcsg_lite: 185.0s
+[seed 4 invalidate] flat_greedy: 0.6s
+[seed 2 invalidate] flat_ucs: 183.1s
+[seed 4 degrade] dcsg_lite: 341.3s
+[seed 1 degrade] dcsg_lite: 346.6s
+[seed 3 invalidate] flat_ucs: 207.1s
+[seed 4 invalidate] flat_ucs: 165.0s
+[seed 0 invalidate] dcsg_lite: 392.4s
+[seed 1 invalidate] dcsg_lite: 410.0s
+[seed 2 invalidate] graph_static: 132.1s
+[seed 3 invalidate] graph_static: 145.4s
+[seed 4 invalidate] graph_static: 120.3s
+[seed 3 invalidate] dcsg_lite: 151.2s
+[seed 2 invalidate] dcsg_lite: 209.6s
+[seed 4 invalidate] dcsg_lite: 208.5s
+C:\Users\user\Мой диск\BC_DRIVE\internal\data\activity\2026-10\ACT-00068-drive\output\code\ACT-00068-dcsg-experiment-vC.py:535: RuntimeWarning: Mean of empty slice
+  row[k] = float(np.nanmean(v))
+
+=== degrade drift ===
+method        |     success_rate |   expansions_per |        cand_size |   failures_per_e |   cost_per_solve |   cost_on_common |   success_weight |    recovery_time |   recovered_shar |   post_drift_dro
+flat_greedy   |     0.108+-0.008 |     0.000+-0.000 |         nan+-nan |     1.625+-0.099 |     3.723+-0.238 |    13.250+-0.377 |  124.332+-10.854 |   59.133+-11.523 |     0.933+-0.131 |     0.005+-0.024
+flat_ucs      |     0.962+-0.002 | 2022.010+-158.207 |         nan+-nan |     0.930+-0.038 |     7.739+-0.186 |     7.688+-0.189 |     8.286+-0.218 |    50.000+-0.000 |     1.000+-0.000 |     0.017+-0.020
+graph_static  |     0.962+-0.002 | 2021.725+-158.264 |   184.713+-0.078 |     0.930+-0.038 |     7.739+-0.186 |     7.688+-0.189 |     8.286+-0.218 |    50.000+-0.000 |     1.000+-0.000 |     0.017+-0.020
+dcsg_lite     |     0.968+-0.005 | 2837.287+-1127.336 |   183.933+-0.253 |     0.882+-0.054 |     7.892+-0.137 |     7.793+-0.143 |     8.333+-0.159 |    50.000+-0.000 |     1.000+-0.000 |     0.005+-0.025
+share of tasks solved by all three UCS methods: 0.951
+paired (a - b, mean +- CI95, seeds where a > b):
+  graph_static - flat_ucs     success_rate             +0.000 +- 0.000  (0/5)
+  graph_static - flat_ucs     expansions_per_episode   -0.285 +- 0.066  (0/5)
+  graph_static - flat_ucs     failures_per_episode     +0.000 +- 0.000  (0/5)
+  graph_static - flat_ucs     total_cost               +0.000 +- 0.000  (0/5)
+  dcsg_lite    - graph_static success_rate             +0.005 +- 0.005  (3/5)
+  dcsg_lite    - graph_static expansions_per_episode   +815.562 +- 1088.994  (3/5)
+  dcsg_lite    - graph_static failures_per_episode     -0.048 +- 0.050  (1/5)
+  dcsg_lite    - graph_static total_cost               +0.090 +- 0.106  (3/5)
+  dcsg_lite    - flat_ucs     success_rate             +0.005 +- 0.005  (3/5)
+  dcsg_lite    - flat_ucs     expansions_per_episode   +815.277 +- 1088.993  (3/5)
+  dcsg_lite    - flat_ucs     failures_per_episode     -0.048 +- 0.050  (1/5)
+  dcsg_lite    - flat_ucs     total_cost               +0.090 +- 0.106  (3/5)
+  flat_ucs     - flat_greedy  success_rate             +0.854 +- 0.007  (5/5)
+  flat_ucs     - flat_greedy  expansions_per_episode   +2022.010 +- 158.207  (5/5)
+  flat_ucs     - flat_greedy  failures_per_episode     -0.695 +- 0.104  (0/5)
+  flat_ucs     - flat_greedy  total_cost               -5.370 +- 0.306  (0/5)
+
+=== invalidate drift ===
+method        |     success_rate |   expansions_per |        cand_size |   failures_per_e |   cost_per_solve |   cost_on_common |   success_weight |    recovery_time |   recovered_shar |   post_drift_dro
+flat_greedy   |     0.088+-0.013 |     0.000+-0.000 |         nan+-nan |     1.346+-0.035 |     3.610+-0.221 |    13.445+-0.336 |  159.757+-28.253 |   67.567+-15.391 |     0.933+-0.131 |     0.016+-0.018
+flat_ucs      |     0.916+-0.008 | 2221.336+-144.174 |         nan+-nan |     1.044+-0.052 |     7.667+-0.075 |     7.591+-0.083 |     8.975+-0.137 |    52.600+-4.622 |     1.000+-0.000 |     0.047+-0.020
+graph_static  |     0.916+-0.008 | 2220.935+-144.170 |   184.020+-0.130 |     1.044+-0.052 |     7.667+-0.075 |     7.591+-0.083 |     8.975+-0.137 |    52.600+-4.622 |     1.000+-0.000 |     0.047+-0.020
+dcsg_lite     |     0.925+-0.009 | 4106.752+-816.048 |   183.110+-0.106 |     1.004+-0.049 |     7.919+-0.096 |     7.802+-0.103 |     9.110+-0.132 |    52.333+-3.106 |     1.000+-0.000 |     0.039+-0.025
+share of tasks solved by all three UCS methods: 0.892
+paired (a - b, mean +- CI95, seeds where a > b):
+  graph_static - flat_ucs     success_rate             +0.000 +- 0.000  (0/5)
+  graph_static - flat_ucs     expansions_per_episode   -0.402 +- 0.050  (0/5)
+  graph_static - flat_ucs     failures_per_episode     +0.000 +- 0.000  (0/5)
+  graph_static - flat_ucs     total_cost               +0.000 +- 0.000  (0/5)
+  dcsg_lite    - graph_static success_rate             +0.009 +- 0.002  (5/5)
+  dcsg_lite    - graph_static expansions_per_episode   +1885.818 +- 831.818  (5/5)
+  dcsg_lite    - graph_static failures_per_episode     -0.040 +- 0.030  (0/5)
+  dcsg_lite    - graph_static total_cost               +0.206 +- 0.040  (5/5)
+  dcsg_lite    - flat_ucs     success_rate             +0.009 +- 0.002  (5/5)
+  dcsg_lite    - flat_ucs     expansions_per_episode   +1885.416 +- 831.772  (5/5)
+  dcsg_lite    - flat_ucs     failures_per_episode     -0.040 +- 0.030  (0/5)
+  dcsg_lite    - flat_ucs     total_cost               +0.206 +- 0.040  (5/5)
+  flat_ucs     - flat_greedy  success_rate             +0.829 +- 0.017  (5/5)
+  flat_ucs     - flat_greedy  expansions_per_episode   +2221.336 +- 144.174  (5/5)
+  flat_ucs     - flat_greedy  failures_per_episode     -0.302 +- 0.072  (0/5)
+  flat_ucs     - flat_greedy  total_cost               -5.400 +- 0.367  (0/5)
+
+total wall time 1056s; outputs in C:/Users/user/Мой диск/BC_DRIVE/internal/data/activity/2026-10/ACT-00068-drive/output/results/dense-F50-mild/

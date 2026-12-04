@@ -1,0 +1,27 @@
+{
+  "F": 50,
+  "n": 200,
+  "episodes": 600,
+  "budget": 8,
+  "avg_pre": 2.0,
+  "avg_eff": 2.0,
+  "init_on": 6,
+  "rollout_steps": 6,
+  "goal_size": 6,
+  "drift_every": 150,
+  "compat_fail_p": 0.9,
+  "drift_frac": 0.1,
+  "drift_eta": 0.5,
+  "world_seed": 42,
+  "seeds": 5,
+  "methods": [
+    "flat_greedy",
+    "flat_ucs",
+    "graph_static",
+    "dcsg_lite"
+  ],
+  "W0": 0.5,
+  "BETA_W": 0.2,
+  "W_THRESHOLD": 0.3,
+  "NODE_DISCOUNT": 0.97
+}
