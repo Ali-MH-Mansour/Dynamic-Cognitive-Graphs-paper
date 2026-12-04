@@ -1,17 +1,14 @@
 # Dynamic Cognitive Graphs — synthetic-drift experiment
 
-Reproducible experiment code and results for the paper **"From Static Skill Repositories to
-Dynamic Cognitive Graphs"** (submitted to *Informatics and Automation*, ia.spcras.ru).
-
-The paper studies how an LLM agent's skill library should adapt when the environment drifts
-(skills degrade or stop working, dependencies between skills break). This repository holds the
-synthetic benchmark used to compare four planning strategies:
+Reproducible experiment code and results for a synthetic benchmark that compares four planning
+strategies for an LLM agent whose skill library drifts over time (skills degrade or stop
+working, dependencies between skills break):
 
 - `flat_greedy` — one-step heuristic, no search
 - `flat_ucs` — uniform-cost search over all skills (the control)
 - `graph_static` — search over the candidate set induced by a frozen skill graph
 - `dcsg_lite` — search over the *learned* skill graph, with competence-weighted cost and pruned
-  edges (the method the paper proposes)
+  edges (the method under test)
 
 ## Layout
 
@@ -51,8 +48,7 @@ A quick smoke test (~1 minute): `python code/experiment.py --quick`.
 
 The world is fixed by `--world-seed` (default 42); per-seed task order, execution noise and
 drift are three independent random streams, shared across all four methods for a fair
-comparison. Details of the benchmark and every method are in `code/experiment.md` and in the
-paper itself.
+comparison. Details of the benchmark and every method are in `code/experiment.md`.
 
 ## License
 
