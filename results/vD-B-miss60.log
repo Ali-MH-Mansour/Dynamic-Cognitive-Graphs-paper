@@ -1,0 +1,115 @@
+[world 42 seed 2 none] done
+[world 42 seed 0 none] done
+[world 42 seed 1 none] done
+[world 42 seed 3 none] done
+[world 42 seed 4 none] done
+[world 42 seed 6 none] done
+[world 42 seed 5 none] done
+[world 42 seed 7 none] done
+[world 42 seed 8 none] done
+[world 42 seed 9 none] done
+Q:\Projects\Dynamic-Cognitive-Graphs-paper\code\experiment_d.py:344: RuntimeWarning: Mean of empty slice
+  row[k] = float(np.nanmean(v))
+
+=== drift: none ===
+method        |       success_rate |   success_nontrivi |   failures_per_epi |   expansions_per_e |   plan_ms_per_epis |      fallback_rate |   post_drift_succe |   excess_failures1
+flat_greedy   |       0.386+-0.013 |       0.313+-0.014 |       0.883+-0.020 |       0.000+-0.000 |       0.588+-0.037 |       0.000+-0.000 |                  - |                  -
+flat_ucs      |       0.998+-0.001 |       0.998+-0.001 |       0.373+-0.023 |    248.469+-39.812 |      25.203+-4.043 |       0.000+-0.000 |                  - |                  -
+flat_comp     |       0.999+-0.001 |       0.999+-0.001 |       0.369+-0.026 |    292.303+-46.473 |     42.981+-17.161 |       0.000+-0.000 |                  - |                  -
+graph_static  |       0.998+-0.001 |       0.998+-0.001 |       0.373+-0.024 |     92.249+-22.095 |       7.681+-2.349 |       0.059+-0.008 |                  - |                  -
+graph_learn   |       0.998+-0.001 |       0.998+-0.001 |       0.373+-0.024 |     91.676+-21.711 |       8.045+-2.939 |       0.028+-0.005 |                  - |                  -
+dcsg_lite     |       0.999+-0.001 |       0.999+-0.001 |       0.368+-0.026 |    106.837+-29.244 |      11.635+-7.504 |       0.029+-0.005 |                  - |                  -
+oracle        |       0.999+-0.001 |       0.999+-0.001 |       0.366+-0.024 |    240.268+-43.588 |     35.152+-20.984 |       0.000+-0.000 |                  - |                  -
+paired (a - b, mean +- t-CI95, units a>b / a<b):
+  graph_static - flat_ucs     success_rate             +0.0002 +- 0.0004  (1/0 of 10)
+  graph_static - flat_ucs     success_nontrivial       +0.0002 +- 0.0004  (1/0 of 10)
+  graph_static - flat_ucs     failures_per_episode     -0.0000 +- 0.0015  (4/4 of 10)
+  graph_static - flat_ucs     cost_per_episode         +0.0265 +- 0.0109  (10/0 of 10)
+  graph_static - flat_ucs     expansions_per_episode   -156.2200 +- 25.4599  (0/10 of 10)
+  graph_static - flat_ucs     plan_ms_per_episode      -17.5216 +- 2.7624  (0/10 of 10)
+  graph_static - flat_ucs     fallback_rate            +0.0588 +- 0.0077  (10/0 of 10)
+  graph_static - flat_ucs     success_2nd_half         +0.0003 +- 0.0008  (1/0 of 10)
+  graph_static - flat_ucs     cost_2nd_half            +0.0319 +- 0.0165  (10/0 of 10)
+  graph_static - flat_ucs     fallback_rate_2nd_half   +0.0590 +- 0.0136  (10/0 of 10)
+  flat_comp    - flat_ucs     success_rate             +0.0008 +- 0.0006  (5/0 of 10)
+  flat_comp    - flat_ucs     success_nontrivial       +0.0009 +- 0.0007  (5/0 of 10)
+  flat_comp    - flat_ucs     failures_per_episode     -0.0040 +- 0.0056  (4/5 of 10)
+  flat_comp    - flat_ucs     cost_per_episode         +0.0051 +- 0.0236  (4/6 of 10)
+  flat_comp    - flat_ucs     expansions_per_episode   +43.8337 +- 21.9719  (10/0 of 10)
+  flat_comp    - flat_ucs     plan_ms_per_episode      +17.7786 +- 14.4149  (10/0 of 10)
+  flat_comp    - flat_ucs     fallback_rate            +0.0000 +- 0.0000  (0/0 of 10)
+  flat_comp    - flat_ucs     success_2nd_half         +0.0003 +- 0.0008  (1/0 of 10)
+  flat_comp    - flat_ucs     cost_2nd_half            -0.0023 +- 0.0288  (4/6 of 10)
+  flat_comp    - flat_ucs     fallback_rate_2nd_half   +0.0000 +- 0.0000  (0/0 of 10)
+  graph_learn  - graph_static success_rate             -0.0002 +- 0.0004  (0/1 of 10)
+  graph_learn  - graph_static success_nontrivial       -0.0002 +- 0.0004  (0/1 of 10)
+  graph_learn  - graph_static failures_per_episode     +0.0005 +- 0.0011  (4/2 of 10)
+  graph_learn  - graph_static cost_per_episode         +0.0057 +- 0.0133  (7/3 of 10)
+  graph_learn  - graph_static expansions_per_episode   -0.5730 +- 10.0886  (5/5 of 10)
+  graph_learn  - graph_static plan_ms_per_episode      +0.3641 +- 1.6786  (4/6 of 10)
+  graph_learn  - graph_static fallback_rate            -0.0308 +- 0.0059  (0/10 of 10)
+  graph_learn  - graph_static success_2nd_half         -0.0003 +- 0.0008  (0/1 of 10)
+  graph_learn  - graph_static cost_2nd_half            -0.0002 +- 0.0216  (4/5 of 10)
+  graph_learn  - graph_static fallback_rate_2nd_half   -0.0387 +- 0.0100  (0/10 of 10)
+  dcsg_lite    - graph_static success_rate             +0.0007 +- 0.0006  (4/0 of 10)
+  dcsg_lite    - graph_static success_nontrivial       +0.0007 +- 0.0007  (4/0 of 10)
+  dcsg_lite    - graph_static failures_per_episode     -0.0043 +- 0.0067  (4/5 of 10)
+  dcsg_lite    - graph_static cost_per_episode         +0.0066 +- 0.0315  (5/5 of 10)
+  dcsg_lite    - graph_static expansions_per_episode   +14.5873 +- 14.9946  (8/2 of 10)
+  dcsg_lite    - graph_static plan_ms_per_episode      +3.9538 +- 5.6938  (8/2 of 10)
+  dcsg_lite    - graph_static fallback_rate            -0.0302 +- 0.0060  (0/10 of 10)
+  dcsg_lite    - graph_static success_2nd_half         -0.0000 +- 0.0011  (1/1 of 10)
+  dcsg_lite    - graph_static cost_2nd_half            -0.0058 +- 0.0268  (3/7 of 10)
+  dcsg_lite    - graph_static fallback_rate_2nd_half   -0.0380 +- 0.0104  (0/10 of 10)
+  dcsg_lite    - flat_comp    success_rate             +0.0000 +- 0.0000  (0/0 of 10)
+  dcsg_lite    - flat_comp    success_nontrivial       +0.0000 +- 0.0000  (0/0 of 10)
+  dcsg_lite    - flat_comp    failures_per_episode     -0.0003 +- 0.0019  (4/5 of 10)
+  dcsg_lite    - flat_comp    cost_per_episode         +0.0281 +- 0.0136  (10/0 of 10)
+  dcsg_lite    - flat_comp    expansions_per_episode   -185.4663 +- 30.4798  (0/10 of 10)
+  dcsg_lite    - flat_comp    plan_ms_per_episode      -31.3463 +- 18.3473  (0/10 of 10)
+  dcsg_lite    - flat_comp    fallback_rate            +0.0287 +- 0.0047  (10/0 of 10)
+  dcsg_lite    - flat_comp    success_2nd_half         +0.0000 +- 0.0000  (0/0 of 10)
+  dcsg_lite    - flat_comp    cost_2nd_half            +0.0283 +- 0.0300  (8/2 of 10)
+  dcsg_lite    - flat_comp    fallback_rate_2nd_half   +0.0210 +- 0.0054  (10/0 of 10)
+  dcsg_lite    - flat_ucs     success_rate             +0.0008 +- 0.0006  (5/0 of 10)
+  dcsg_lite    - flat_ucs     success_nontrivial       +0.0009 +- 0.0007  (5/0 of 10)
+  dcsg_lite    - flat_ucs     failures_per_episode     -0.0043 +- 0.0063  (4/6 of 10)
+  dcsg_lite    - flat_ucs     cost_per_episode         +0.0332 +- 0.0313  (7/3 of 10)
+  dcsg_lite    - flat_ucs     expansions_per_episode   -141.6327 +- 22.4708  (0/10 of 10)
+  dcsg_lite    - flat_ucs     plan_ms_per_episode      -13.5677 +- 6.4046  (1/9 of 10)
+  dcsg_lite    - flat_ucs     fallback_rate            +0.0287 +- 0.0047  (10/0 of 10)
+  dcsg_lite    - flat_ucs     success_2nd_half         +0.0003 +- 0.0008  (1/0 of 10)
+  dcsg_lite    - flat_ucs     cost_2nd_half            +0.0261 +- 0.0325  (7/3 of 10)
+  dcsg_lite    - flat_ucs     fallback_rate_2nd_half   +0.0210 +- 0.0054  (10/0 of 10)
+  oracle       - flat_ucs     success_rate             +0.0010 +- 0.0006  (6/0 of 10)
+  oracle       - flat_ucs     success_nontrivial       +0.0011 +- 0.0007  (6/0 of 10)
+  oracle       - flat_ucs     failures_per_episode     -0.0065 +- 0.0043  (2/8 of 10)
+  oracle       - flat_ucs     cost_per_episode         -0.0066 +- 0.0127  (3/7 of 10)
+  oracle       - flat_ucs     expansions_per_episode   -8.2017 +- 5.9717  (2/8 of 10)
+  oracle       - flat_ucs     plan_ms_per_episode      +9.9490 +- 19.4427  (5/5 of 10)
+  oracle       - flat_ucs     fallback_rate            +0.0000 +- 0.0000  (0/0 of 10)
+  oracle       - flat_ucs     success_2nd_half         +0.0010 +- 0.0012  (3/0 of 10)
+  oracle       - flat_ucs     cost_2nd_half            -0.0018 +- 0.0184  (5/5 of 10)
+  oracle       - flat_ucs     fallback_rate_2nd_half   +0.0000 +- 0.0000  (0/0 of 10)
+  dcsg_lite    - oracle       success_rate             -0.0002 +- 0.0004  (0/1 of 10)
+  dcsg_lite    - oracle       success_nontrivial       -0.0002 +- 0.0004  (0/1 of 10)
+  dcsg_lite    - oracle       failures_per_episode     +0.0022 +- 0.0080  (6/4 of 10)
+  dcsg_lite    - oracle       cost_per_episode         +0.0398 +- 0.0299  (8/2 of 10)
+  dcsg_lite    - oracle       expansions_per_episode   -133.4310 +- 26.8894  (0/10 of 10)
+  dcsg_lite    - oracle       plan_ms_per_episode      -23.5167 +- 14.8935  (0/10 of 10)
+  dcsg_lite    - oracle       fallback_rate            +0.0287 +- 0.0047  (10/0 of 10)
+  dcsg_lite    - oracle       success_2nd_half         -0.0007 +- 0.0010  (0/2 of 10)
+  dcsg_lite    - oracle       cost_2nd_half            +0.0279 +- 0.0385  (7/3 of 10)
+  dcsg_lite    - oracle       fallback_rate_2nd_half   +0.0210 +- 0.0054  (10/0 of 10)
+  flat_comp    - oracle       success_rate             -0.0002 +- 0.0004  (0/1 of 10)
+  flat_comp    - oracle       success_nontrivial       -0.0002 +- 0.0004  (0/1 of 10)
+  flat_comp    - oracle       failures_per_episode     +0.0025 +- 0.0076  (7/3 of 10)
+  flat_comp    - oracle       cost_per_episode         +0.0117 +- 0.0203  (6/4 of 10)
+  flat_comp    - oracle       expansions_per_episode   +52.0353 +- 22.3053  (10/0 of 10)
+  flat_comp    - oracle       plan_ms_per_episode      +7.8296 +- 26.6796  (8/2 of 10)
+  flat_comp    - oracle       fallback_rate            +0.0000 +- 0.0000  (0/0 of 10)
+  flat_comp    - oracle       success_2nd_half         -0.0007 +- 0.0010  (0/2 of 10)
+  flat_comp    - oracle       cost_2nd_half            -0.0004 +- 0.0205  (4/6 of 10)
+  flat_comp    - oracle       fallback_rate_2nd_half   +0.0000 +- 0.0000  (0/0 of 10)
+
+total wall time 220s; outputs in results/vD-B-miss60/

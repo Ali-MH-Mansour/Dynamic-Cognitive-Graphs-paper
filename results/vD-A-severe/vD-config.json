@@ -1,0 +1,41 @@
+{
+  "condition": "A",
+  "F": 200,
+  "n": 200,
+  "episodes": 1000,
+  "budget": 8,
+  "avg_pre": 2.0,
+  "avg_eff": 2.0,
+  "init_on": 20,
+  "rollout_steps": 8,
+  "goal_size": 6,
+  "cap": 12,
+  "slack": 2,
+  "drift_every": 200,
+  "drift_frac": 0.25,
+  "drift_eta": 0.2,
+  "compat_fail_p": 0.95,
+  "miss": 0.0,
+  "fallback": false,
+  "worlds": [
+    42
+  ],
+  "seeds": 10,
+  "methods": [
+    "flat_greedy",
+    "flat_ucs",
+    "flat_comp",
+    "graph_static",
+    "graph_learn",
+    "dcsg_lite",
+    "oracle"
+  ],
+  "W0": 0.5,
+  "BETA_W": 0.2,
+  "W_THRESHOLD": 0.3,
+  "NODE_DISCOUNT": 0.97,
+  "drifts": [
+    "degrade",
+    "invalidate"
+  ]
+}
